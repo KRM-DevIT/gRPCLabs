@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option csharp_namespace = "PaymentService";
+
+
+service PaymentGrpc {
+  rpc DeductBalance (DeductBalanceRequest) returns (DeductBalanceResponse);
+}
+
+message DeductBalanceRequest {
+  string UserName = 1;
+  double amount = 2;
+}
+
+message DeductBalanceResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+	

@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+option csharp_namespace = "InventoryService.Protos";
+
+
+service InventoryGrpc {
+  rpc DeductQuantity (DeductQuantityRequest) returns (DeductQuantityResponse);
+}
+
+message DeductQuantityRequest {
+  string ItemName = 1;
+  int32 quantity = 2;
+}
+
+message DeductQuantityResponse {
+  bool success = 1;
+  string message = 2;
+}
+
